@@ -630,3 +630,5 @@ p {
 .restart-btn:hover:not(:disabled):before {
   background: linear-gradient(92.83deg, #27ae60 0%, #2ecc71 100%);
 }
+
+.history-card.skipped { border-left-color: #f39c12; }

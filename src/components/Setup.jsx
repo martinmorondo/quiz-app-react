@@ -22,7 +22,7 @@ export default function Setup({ onStart }) {
     setIsLoading(true);
     setError('');
 
-    let apiUrl = 'https://opentdb.com/api.php?amount=5&type=multiple';
+    let apiUrl = 'https://opentdb.com/api.php?amount=30&type=multiple';
     if (category !== 'any') apiUrl += `&category=${category}`;
     if (difficulty !== 'any') apiUrl += `&difficulty=${difficulty}`;
 

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaHeart, FaRegHeart, FaFire, FaLightbulb, FaClock, FaCheckCircle, FaTimesCircle, FaStar } from 'react-icons/fa';
+// NUEVO: Importamos FaStepForward para el botón de Saltar
+import { FaHeart, FaRegHeart, FaFire, FaLightbulb, FaClock, FaCheckCircle, FaTimesCircle, FaStar, FaStepForward } from 'react-icons/fa';
+import useSound from 'use-sound';
 
 export default function Quiz({ quizData, onFinish }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -14,11 +16,18 @@ export default function Quiz({ quizData, onFinish }) {
   const [lives, setLives] = useState(3);
   const [answersHistory, setAnswersHistory] = useState([]);
 
+  // Comodines
   const [isFiftyFiftyUsed, setIsFiftyFiftyUsed] = useState(false);
   const [hiddenOptions, setHiddenOptions] = useState([]);
   const [isTimePlusUsed, setIsTimePlusUsed] = useState(false);
+  const [isSkipUsed, setIsSkipUsed] = useState(false); // NUEVO ESTADO
 
   const currentQuestion = quizData[currentIndex];
+
+  const [playPop] = useSound('/sounds/pop.mp3', { volume: 0.5 });
+  const [playCorrect] = useSound('/sounds/correct.mp3', { volume: 0.6 });
+  const [playWrong] = useSound('/sounds/wrong.mp3', { volume: 0.4 });
+  const [playTick, { stop: stopTick }] = useSound('/sounds/tick.mp3', { volume: 0.8 });
 
   useEffect(() => {
     if (isChecking) return;
@@ -30,8 +39,19 @@ export default function Quiz({ quizData, onFinish }) {
     return () => clearInterval(timer);
   }, [timeLeft, isChecking]);
 
+  useEffect(() => {
+    if (!isChecking && timeLeft <= 5 && timeLeft > 0) {
+      playTick();
+    } else {
+      stopTick();
+    }
+    return () => stopTick();
+  }, [timeLeft, isChecking, playTick, stopTick]);
+
+  // --- FUNCIONES DE COMODINES ---
   const handleFiftyFifty = () => {
     if (isFiftyFiftyUsed || isChecking) return;
+    playPop();
     setIsFiftyFiftyUsed(true);
     const incorrectLetters = ['a', 'b', 'c', 'd'].filter(l => l !== currentQuestion.correct);
     const shuffled = incorrectLetters.sort(() => 0.5 - Math.random());
@@ -40,10 +60,42 @@ export default function Quiz({ quizData, onFinish }) {
 
   const handleTimePlus = () => {
     if (isTimePlusUsed || isChecking) return;
+    playPop();
     setIsTimePlusUsed(true);
     setTimeLeft(prev => prev + 10);
   };
 
+  // NUEVA LÓGICA: Saltar Pregunta
+  const handleSkip = () => {
+    if (isSkipUsed || isChecking) return;
+    playPop();
+    setIsSkipUsed(true);
+    setStreak(0); // Saltar rompe tu racha de multiplicador
+
+    // Guardamos en el historial que esta fue omitida
+    const answerRecord = {
+      question: currentQuestion.question,
+      selectedText: "Pregunta omitida ⏭️",
+      correctText: currentQuestion[currentQuestion.correct],
+      isCorrect: false,
+      pointsEarned: 0,
+      isSkipped: true // Bandera especial para la pantalla de Resultados
+    };
+    
+    setAnswersHistory([...answersHistory, answerRecord]);
+
+    // Avanzamos instantáneamente
+    if (currentIndex + 1 < quizData.length) {
+      setCurrentIndex(prev => prev + 1);
+      setSelectedAnswer(null);
+      setTimeLeft(15);
+      setHiddenOptions([]);
+    } else {
+      onFinish(currentScore, [...answersHistory, answerRecord], points);
+    }
+  };
+
+  // --- LÓGICA DE VALIDACIÓN ---
   const processAnswer = (answer) => {
     setIsChecking(true);
     
@@ -53,6 +105,7 @@ export default function Quiz({ quizData, onFinish }) {
     let newScore = currentScore;
     
     if (isCorrect) {
+      playCorrect();
       newScore = currentScore + 1;
       setCurrentScore(newScore);
       const basePoints = 1000 + (timeLeft * 100);
@@ -61,6 +114,7 @@ export default function Quiz({ quizData, onFinish }) {
       setPoints(prev => prev + earnedPoints);
       setStreak(prev => prev + 1);
     } else {
+      playWrong();
       setStreak(0);
       newLives = lives - 1;
       setLives(newLives);
@@ -71,7 +125,8 @@ export default function Quiz({ quizData, onFinish }) {
       selectedText: answer ? currentQuestion[answer] : "Se acabó el tiempo",
       correctText: currentQuestion[currentQuestion.correct],
       isCorrect,
-      pointsEarned: earnedPoints
+      pointsEarned: earnedPoints,
+      isSkipped: false
     };
     
     setAnswersHistory([...answersHistory, answerRecord]);
@@ -95,7 +150,6 @@ export default function Quiz({ quizData, onFinish }) {
 
   const progressPercentage = (currentIndex / quizData.length) * 100;
 
-  // Lógica para determinar el estilo de cada tarjeta de opción
   const getOptionState = (letter) => {
     if (!isChecking) return selectedAnswer === letter ? 'selected' : 'default';
     if (letter === currentQuestion.correct) return 'correct';
@@ -104,10 +158,8 @@ export default function Quiz({ quizData, onFinish }) {
   };
 
   return (
-    // Reutilizamos la clase setup-card para mantener el efecto de cristal unificado
     <div className="setup-card game-card" style={{ padding: '1.5rem' }}>
       
-      {/* --- HUD: ESTADÍSTICAS SUPERIORES --- */}
       <div className="game-hud">
         <div className="hud-pill lives-pill">
           {[1, 2, 3].map(num => (
@@ -126,14 +178,17 @@ export default function Quiz({ quizData, onFinish }) {
         </div>
       </div>
 
-      {/* --- PANEL DE COMODINES Y TIEMPO --- */}
       <div className="action-bar">
+        {/* NUEVO: Contenedor con los 3 comodines */}
         <div className="lifelines">
           <button className={`lifeline-btn ${isFiftyFiftyUsed ? 'used' : ''}`} onClick={handleFiftyFifty} disabled={isFiftyFiftyUsed || isChecking}>
             <FaLightbulb /> 50/50
           </button>
           <button className={`lifeline-btn ${isTimePlusUsed ? 'used' : ''}`} onClick={handleTimePlus} disabled={isTimePlusUsed || isChecking}>
             <FaClock /> +10s
+          </button>
+          <button className={`lifeline-btn ${isSkipUsed ? 'used' : ''}`} onClick={handleSkip} disabled={isSkipUsed || isChecking}>
+            <FaStepForward /> Saltar
           </button>
         </div>
 
@@ -146,7 +201,6 @@ export default function Quiz({ quizData, onFinish }) {
         <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
       </div>
 
-      {/* --- PREGUNTA Y OPCIONES (ANIMADAS) --- */}
       <AnimatePresence mode="wait">
         <motion.div 
           key={currentIndex}
@@ -167,7 +221,6 @@ export default function Quiz({ quizData, onFinish }) {
             </motion.div>
           )}
 
-          {/* Tarjetas de opciones en lugar de radio buttons */}
           <div className="options-grid">
             {['a', 'b', 'c', 'd'].map((letter) => {
               const isHidden = hiddenOptions.includes(letter);
@@ -178,14 +231,18 @@ export default function Quiz({ quizData, onFinish }) {
                   key={letter}
                   whileHover={!isChecking && !isHidden ? { scale: 1.02 } : {}}
                   whileTap={!isChecking && !isHidden ? { scale: 0.98 } : {}}
-                  onClick={() => !isChecking && setSelectedAnswer(letter)}
+                  onClick={() => {
+                    if (!isChecking) {
+                      playPop();
+                      setSelectedAnswer(letter);
+                    }
+                  }}
                   disabled={isChecking || isHidden}
                   className={`option-card ${optionState} ${isHidden ? 'hidden-option' : ''}`}
                 >
                   <div className="option-letter">{letter.toUpperCase()}</div>
                   <div className="option-text">{currentQuestion[letter]}</div>
                   
-                  {/* Iconos de feedback que solo aparecen al enviar la respuesta */}
                   {optionState === 'correct' && <FaCheckCircle className="feedback-icon" />}
                   {optionState === 'incorrect' && <FaTimesCircle className="feedback-icon" />}
                 </motion.button>
@@ -199,7 +256,10 @@ export default function Quiz({ quizData, onFinish }) {
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         className="btn start-btn" 
-        onClick={() => processAnswer(selectedAnswer)}
+        onClick={() => {
+          playPop();
+          processAnswer(selectedAnswer);
+        }}
         disabled={!selectedAnswer || isChecking} 
         style={{ marginTop: '1.5rem' }}
       >

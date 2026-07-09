@@ -76,17 +76,35 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
         
         <div className="history-container">
           {userAnswers.map((ans, index) => (
-            <div key={index} className={`history-card ${ans.isCorrect ? 'correct' : 'incorrect'}`}>
+            <div 
+              key={index} 
+              // NUEVA LÓGICA DE CLASES: Agregamos 'skipped' si usó el comodín
+              className={`history-card ${ans.isSkipped ? 'skipped' : ans.isCorrect ? 'correct' : 'incorrect'}`}
+            >
               <div className="hc-question">
                 <span className="hc-number">{index + 1}</span> {ans.question}
               </div>
               
               <div className="hc-answers">
-                {ans.isCorrect ? (
+                {/* SI FUE SALTADA */}
+                {ans.isSkipped ? (
+                  <>
+                    <div className="hc-user-answer" style={{ color: '#f39c12' }}>
+                      {ans.selectedText}
+                    </div>
+                    <div className="hc-correct-answer">
+                      <FaCheckCircle /> Era: {ans.correctText}
+                    </div>
+                  </>
+                ) : 
+                /* SI ES CORRECTA */
+                ans.isCorrect ? (
                   <div className="hc-user-answer text-correct">
                     <FaCheckCircle /> {ans.selectedText} <span className="hc-points">(+{ans.pointsEarned})</span>
                   </div>
-                ) : (
+                ) : 
+                /* SI ES INCORRECTA */
+                (
                   <>
                     <div className="hc-user-answer text-incorrect">
                       <FaTimesCircle /> Elegiste: {ans.selectedText}
