@@ -1,13 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-// NUEVO: Importamos iconos para el menú
-import { FaUser, FaLayerGroup, FaStar, FaPlay, FaSpinner } from 'react-icons/fa';
-
-function decodeHTMLEntities(text) {
-  const textArea = document.createElement('textarea');
-  textArea.innerHTML = text;
-  return textArea.value;
-}
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaUser, FaLayerGroup, FaStar, FaPlay, FaSpinner, FaInfoCircle, FaTimes, FaHeart, FaFire, FaLightbulb, FaClock, FaStepForward } from 'react-icons/fa';
 
 export default function Setup({ onStart }) {
   const [category, setCategory] = useState('any');
@@ -15,6 +8,9 @@ export default function Setup({ onStart }) {
   const [playerName, setPlayerName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  
+  // Estado para controlar si se ven las reglas o no
+  const [showRules, setShowRules] = useState(false);
 
   const avatarUrl = `https://api.dicebear.com/8.x/bottts/svg?seed=${playerName || 'Guest'}`;
 
@@ -22,30 +18,45 @@ export default function Setup({ onStart }) {
     setIsLoading(true);
     setError('');
 
-    let apiUrl = 'https://opentdb.com/api.php?amount=30&type=multiple';
-    if (category !== 'any') apiUrl += `&category=${category}`;
-    if (difficulty !== 'any') apiUrl += `&difficulty=${difficulty}`;
-
     try {
-      const response = await fetch(apiUrl);
-      if (!response.ok) {
-        if (response.status === 429) throw new Error("Demasiadas peticiones rápidas. Espera unos segundos.");
-        throw new Error(`Error de conexión: ${response.status}`);
+      const response = await fetch('/preguntas.json');
+      if (!response.ok) throw new Error("No se pudo cargar la base de datos local.");
+
+      let data = await response.json();
+
+      const categoryMap = {
+        "9": "Conocimiento General",
+        "18": "Computación",
+        "21": "Deportes",
+        "11": "Películas",
+        "23": "Historia"
+      };
+
+      if (category !== 'any') {
+        const catName = categoryMap[category];
+        data = data.filter(q => q.category === catName);
       }
 
-      const data = await response.json();
-      if (!data.results || data.results.length === 0) throw new Error("No se encontraron preguntas.");
+      if (difficulty !== 'any') {
+        data = data.filter(q => q.difficulty === difficulty);
+      }
 
-      const formattedQuestions = data.results.map((loadedQuestion) => {
-        const questionObj = { question: decodeHTMLEntities(loadedQuestion.question) };
-        const answerChoices = [...loadedQuestion.incorrect_answers];
+      if (data.length === 0) {
+        throw new Error("No hay suficientes preguntas para esta combinación. ¡Prueba otra!");
+      }
+
+      data = data.sort(() => 0.5 - Math.random());
+
+      const formattedQuestions = data.map((q) => {
+        const questionObj = { question: q.question };
+        const answerChoices = [...q.incorrect_answers];
         const correctIndex = Math.floor(Math.random() * 4);
-        answerChoices.splice(correctIndex, 0, loadedQuestion.correct_answer);
+        answerChoices.splice(correctIndex, 0, q.correct_answer);
 
-        questionObj.a = decodeHTMLEntities(answerChoices[0]);
-        questionObj.b = decodeHTMLEntities(answerChoices[1]);
-        questionObj.c = decodeHTMLEntities(answerChoices[2]);
-        questionObj.d = decodeHTMLEntities(answerChoices[3]);
+        questionObj.a = answerChoices[0];
+        questionObj.b = answerChoices[1];
+        questionObj.c = answerChoices[2];
+        questionObj.d = answerChoices[3];
 
         const letters = ['a', 'b', 'c', 'd'];
         questionObj.correct = letters[correctIndex];
@@ -53,8 +64,13 @@ export default function Setup({ onStart }) {
         return questionObj;
       });
 
+      const finalQuestions = formattedQuestions.slice(0, 30);
       const finalName = playerName.trim() !== '' ? playerName : 'Jugador Anónimo';
-      onStart(formattedQuestions, finalName, avatarUrl);
+      
+      // Pequeño delay artificial para que se vea la animación de carga
+      setTimeout(() => {
+        onStart(finalQuestions, finalName, avatarUrl);
+      }, 600);
 
     } catch (err) {
       setError(err.message);
@@ -62,13 +78,9 @@ export default function Setup({ onStart }) {
     }
   };
 
-  // Variantes de animación para que los elementos entren en cascada
   const containerVariants = {
     hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 } // Cada hijo entra con 0.1s de diferencia
-    }
+    show: { opacity: 1, transition: { staggerChildren: 0.1 } }
   };
 
   const itemVariants = {
@@ -82,7 +94,51 @@ export default function Setup({ onStart }) {
       variants={containerVariants}
       initial="hidden"
       animate="show"
+      style={{ position: 'relative', overflow: 'hidden' }} // Necesario para contener el modal
     >
+      {/* Botón de Información en la esquina superior derecha */}
+      <button className="info-btn" onClick={() => setShowRules(true)} title="Cómo jugar">
+        <FaInfoCircle />
+      </button>
+
+      {/* --- MODAL DE REGLAS (Aparece por encima) --- */}
+      <AnimatePresence>
+        {showRules && (
+          <motion.div 
+            className="rules-modal"
+            initial={{ opacity: 0, y: '100%' }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: '100%' }}
+            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+          >
+            <button className="close-btn" onClick={() => setShowRules(false)}>
+              <FaTimes />
+            </button>
+            
+            <h3>📖 ¿Cómo jugar?</h3>
+            <p className="rules-intro">¡Bienvenido al Modo Supervivencia! Tu objetivo es llegar lo más lejos posible antes de perder tus corazones.</p>
+            
+            <ul className="rules-list">
+              <li><FaHeart className="rule-icon text-red" /> <strong>Vidas:</strong> Tienes 3 vidas. Cada error te resta una. Si llegas a 0, se acaba el juego.</li>
+              <li><FaFire className="rule-icon text-orange" /> <strong>Rachas:</strong> Responde rápido para ganar más puntos. Acierta 3 seguidas para activar el multiplicador x2.</li>
+              <li>
+                <strong>Comodines (1 uso por partida):</strong>
+                <div className="lifeline-explainer">
+                  <span><FaLightbulb className="text-yellow" /> <strong>50/50:</strong> Oculta 2 respuestas falsas.</span>
+                  <span><FaClock className="text-green" /> <strong>+10s:</strong> Suma 10 segundos a tu reloj.</span>
+                  <span><FaStepForward className="text-blue" /> <strong>Saltar:</strong> Evita la pregunta sin perder vida.</span>
+                </div>
+              </li>
+            </ul>
+
+            <button className="btn rule-start-btn" onClick={() => setShowRules(false)}>
+              ¡Entendido!
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* --- CONTENIDO PRINCIPAL (Se queda por debajo) --- */}
       <motion.div variants={itemVariants} className="profile-section">
         <div className="avatar-wrapper">
           <motion.img 
@@ -91,7 +147,7 @@ export default function Setup({ onStart }) {
             animate={{ scale: 1, rotate: 0 }}
             transition={{ type: 'spring' }}
             src={avatarUrl} 
-            alt="Avatar del jugador" 
+            alt="Avatar" 
             className="player-avatar"
           />
         </div>
@@ -144,7 +200,7 @@ export default function Setup({ onStart }) {
         disabled={isLoading}
       >
         {isLoading ? (
-          <><FaSpinner className="spinner-icon" /> Preparando juego...</>
+          <><FaSpinner className="spinner-icon" /> Preparando...</>
         ) : (
           <><FaPlay /> Empezar Aventura</>
         )}

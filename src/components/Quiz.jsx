@@ -20,7 +20,7 @@ export default function Quiz({ quizData, onFinish }) {
   const [isFiftyFiftyUsed, setIsFiftyFiftyUsed] = useState(false);
   const [hiddenOptions, setHiddenOptions] = useState([]);
   const [isTimePlusUsed, setIsTimePlusUsed] = useState(false);
-  const [isSkipUsed, setIsSkipUsed] = useState(false); // NUEVO ESTADO
+  const [isSkipUsed, setIsSkipUsed] = useState(false);
 
   const currentQuestion = quizData[currentIndex];
 

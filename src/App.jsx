@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion'; // NUEVAS IMPORTACIONES
+import { motion, AnimatePresence } from 'framer-motion'; 
 import Setup from './components/Setup';
 import Quiz from './components/Quiz';
 import Results from './components/Results';
@@ -24,7 +24,7 @@ function App() {
   const finishQuiz = (finalScore, answers, points) => {
     setScore(finalScore);
     setUserAnswers(answers);
-    setFinalPoints(points); // NUEVO
+    setFinalPoints(points); 
     setGameState('results');
   };
 

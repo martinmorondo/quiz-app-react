@@ -1,0 +1,1212 @@
+[
+  {
+    "category": "Deportes",
+    "difficulty": "medium",
+    "question": "¿En qué año se fundó el Club Atlético San Lorenzo de Almagro?",
+    "correct_answer": "1908",
+    "incorrect_answers": [
+      "1901",
+      "1912",
+      "1905"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "medium",
+    "question": "¿Qué médico argentino revolucionó la cardiología mundial al crear el bypass coronario?",
+    "correct_answer": "René Favaloro",
+    "incorrect_answers": [
+      "Luis Agote",
+      "Bernardo Houssay",
+      "Carlos Chagas"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "easy",
+    "question": "¿Para qué se utiliza principalmente Express en el desarrollo web?",
+    "correct_answer": "Crear servidores y APIs en Node.js",
+    "incorrect_answers": [
+      "Dar estilos a la página",
+      "Manejar el estado en React",
+      "Crear bases de datos SQL"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "easy",
+    "question": "¿Quién fue la fundadora de la institución de asistencia social homónima creada en Argentina en 1948?",
+    "correct_answer": "Eva Perón",
+    "incorrect_answers": [
+      "Alicia Moreau de Justo",
+      "Victoria Ocampo",
+      "Juana Manso"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "En Python, ¿cuál de las siguientes estructuras de datos es inmutable?",
+    "correct_answer": "Tupla",
+    "incorrect_answers": [
+      "Lista",
+      "Diccionario",
+      "Set"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Qué equipo es el clásico rival histórico de San Lorenzo?",
+    "correct_answer": "Huracán",
+    "incorrect_answers": [
+      "Boca Juniors",
+      "Independiente",
+      "Racing Club"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Qué número de ley en Argentina regula principalmente el Contrato de Trabajo (LCT)?",
+    "correct_answer": "Ley 20.744",
+    "incorrect_answers": [
+      "Ley 24.241",
+      "Ley 20.337",
+      "Ley 23.551"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué hook de React se utiliza para ejecutar efectos secundarios, como llamar a una API?",
+    "correct_answer": "useEffect",
+    "incorrect_answers": [
+      "useState",
+      "useMemo",
+      "useContext"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Qué selección ganó la Copa Mundial de la FIFA en 2022?",
+    "correct_answer": "Argentina",
+    "incorrect_answers": [
+      "Francia",
+      "Brasil",
+      "Croacia"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿Qué lenguaje estándar se usa para darle estructura al contenido de una página web?",
+    "correct_answer": "HTML",
+    "incorrect_answers": [
+      "CSS",
+      "JavaScript",
+      "Python"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Qué metal es el único que se encuentra en estado líquido a temperatura ambiente?",
+    "correct_answer": "Mercurio",
+    "incorrect_answers": [
+      "Plata",
+      "Hierro",
+      "Plomo"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Cuál es el país más grande de África por superficie territorial?",
+    "correct_answer": "Argelia",
+    "incorrect_answers": [
+      "Sudán",
+      "República Democrática del Congo",
+      "Libia"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿Quién pintó la famosa obra de arte 'La noche estrellada'?",
+    "correct_answer": "Vincent van Gogh",
+    "incorrect_answers": [
+      "Pablo Picasso",
+      "Claude Monet",
+      "Salvador Dalí"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Cuál es la capital oficial de Australia?",
+    "correct_answer": "Canberra",
+    "incorrect_answers": [
+      "Sídney",
+      "Melbourne",
+      "Brisbane"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Qué filósofo griego de la antigüedad fue el maestro directo de Alejandro Magno?",
+    "correct_answer": "Aristóteles",
+    "incorrect_answers": [
+      "Platón",
+      "Sócrates",
+      "Pitágoras"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿Cuántos días tiene un año bisiesto?",
+    "correct_answer": "366",
+    "incorrect_answers": [
+      "365",
+      "364",
+      "367"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿Qué instrumento se utiliza comúnmente para medir la temperatura?",
+    "correct_answer": "Termómetro",
+    "incorrect_answers": [
+      "Barómetro",
+      "Cronómetro",
+      "Sismógrafo"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿Cuál es el idioma más hablado en el mundo si contamos solo a los hablantes nativos?",
+    "correct_answer": "Chino mandarín",
+    "incorrect_answers": [
+      "Español",
+      "Inglés",
+      "Hindi"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿En qué continente se encuentra ubicado el desierto del Sahara?",
+    "correct_answer": "África",
+    "incorrect_answers": [
+      "Asia",
+      "América",
+      "Oceanía"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿Cuál es el planeta de nuestro sistema solar más cercano al Sol?",
+    "correct_answer": "Mercurio",
+    "incorrect_answers": [
+      "Venus",
+      "Marte",
+      "Tierra"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿Cómo se le llama geométricamente a un polígono que tiene exactamente cinco lados?",
+    "correct_answer": "Pentágono",
+    "incorrect_answers": [
+      "Hexágono",
+      "Octágono",
+      "Cuadrado"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿De qué dos colores es la bandera nacional de Japón?",
+    "correct_answer": "Blanco y rojo",
+    "incorrect_answers": [
+      "Blanco y azul",
+      "Rojo y amarillo",
+      "Blanco y negro"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿Qué gas indispensable para la vida humana respiramos en la atmósfera terrestre?",
+    "correct_answer": "Oxígeno",
+    "incorrect_answers": [
+      "Helio",
+      "Dióxido de carbono",
+      "Nitrógeno"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Quién es el aclamado autor de la novela 'Cien años de soledad'?",
+    "correct_answer": "Gabriel García Márquez",
+    "incorrect_answers": [
+      "Mario Vargas Llosa",
+      "Julio Cortázar",
+      "Jorge Luis Borges"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿Cuál es el océano que cubre la mayor superficie del planeta Tierra?",
+    "correct_answer": "Océano Pacífico",
+    "incorrect_answers": [
+      "Océano Atlántico",
+      "Océano Índico",
+      "Océano Ártico"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿En qué país europeo se encuentra situada la famosa Torre Inclinada de Pisa?",
+    "correct_answer": "Italia",
+    "incorrect_answers": [
+      "Francia",
+      "España",
+      "Grecia"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "medium",
+    "question": "¿Qué felino es mundialmente conocido y apodado como 'el rey de la selva'?",
+    "correct_answer": "León",
+    "incorrect_answers": [
+      "Tigre",
+      "Leopardo",
+      "Guepardo"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿En qué año se disolvió oficialmente la Unión Soviética (URSS)?",
+    "correct_answer": "1991",
+    "incorrect_answers": [
+      "1989",
+      "1993",
+      "1985"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "hard",
+    "question": "¿Cuál es el hueso más largo y fuerte del esqueleto humano?",
+    "correct_answer": "Fémur",
+    "incorrect_answers": [
+      "Tibia",
+      "Húmero",
+      "Peroné"
+    ]
+  },
+  {
+    "category": "Conocimiento General",
+    "difficulty": "easy",
+    "question": "¿Cuál es el nombre de la moneda oficial que se utiliza en los Estados Unidos?",
+    "correct_answer": "Dólar",
+    "incorrect_answers": [
+      "Euro",
+      "Libra",
+      "Peso"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "easy",
+    "question": "¿Qué significa el acrónimo 'PC' en el mundo de la informática?",
+    "correct_answer": "Personal Computer",
+    "incorrect_answers": [
+      "Private Console",
+      "Program Chip",
+      "Portable Computer"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "easy",
+    "question": "¿Cuál de estos es un sistema operativo desarrollado exclusivamente por Apple para móviles?",
+    "correct_answer": "iOS",
+    "incorrect_answers": [
+      "Android",
+      "Windows Phone",
+      "Symbian"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué significan las siglas 'URL' en el contexto de internet?",
+    "correct_answer": "Uniform Resource Locator",
+    "incorrect_answers": [
+      "Universal Router Link",
+      "Uniform Registered Link",
+      "Universal Resource Locator"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "easy",
+    "question": "¿Qué pieza física de hardware es frecuentemente considerada el 'cerebro' de la computadora?",
+    "correct_answer": "CPU (Procesador)",
+    "incorrect_answers": [
+      "Disco Duro",
+      "Memoria RAM",
+      "Placa de Video"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿En qué año lanzó Linus Torvalds la primera versión oficial del núcleo de Linux?",
+    "correct_answer": "1991",
+    "incorrect_answers": [
+      "1989",
+      "1995",
+      "1985"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿Qué mecanismo de consenso utiliza la red Ethereum tras la actualización conocida como 'The Merge'?",
+    "correct_answer": "Proof of Stake (PoS)",
+    "incorrect_answers": [
+      "Proof of Work (PoW)",
+      "Proof of Authority (PoA)",
+      "Delegated Proof of Stake (DPoS)"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿Qué número de puerto de red estándar se utiliza por defecto para conexiones HTTPS?",
+    "correct_answer": "443",
+    "incorrect_answers": [
+      "80",
+      "21",
+      "22"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué popular lenguaje de programación orientado a objetos fue creado por James Gosling en Sun Microsystems?",
+    "correct_answer": "Java",
+    "incorrect_answers": [
+      "C++",
+      "Python",
+      "Ruby"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "easy",
+    "question": "¿Qué atajo de teclado tradicional se usa en sistemas Windows y Linux para copiar un texto o archivo?",
+    "correct_answer": "Ctrl + C",
+    "incorrect_answers": [
+      "Ctrl + V",
+      "Ctrl + X",
+      "Ctrl + Z"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿Qué estructura de datos informática opera fundamentalmente bajo el principio LIFO (Last In, First Out)?",
+    "correct_answer": "Pila (Stack)",
+    "incorrect_answers": [
+      "Cola (Queue)",
+      "Lista Enlazada (Linked List)",
+      "Árbol Binario (Binary Tree)"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿Cómo se llamó la red de computadoras creada por el Departamento de Defensa de EE. UU. que precedió a Internet?",
+    "correct_answer": "ARPANET",
+    "incorrect_answers": [
+      "NSFNET",
+      "MILNET",
+      "Telenet"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué sistema de control de versiones distribuido fue creado originalmente por Linus Torvalds en 2005?",
+    "correct_answer": "Git",
+    "incorrect_answers": [
+      "Subversion (SVN)",
+      "Mercurial",
+      "CVS"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿En qué lenguaje de programación está escrito casi en su totalidad el núcleo (kernel) del sistema operativo Linux?",
+    "correct_answer": "C",
+    "incorrect_answers": [
+      "C++",
+      "Assembly",
+      "Rust"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué protocolo de red se utiliza de manera estándar para el envío de correos electrónicos a través de Internet?",
+    "correct_answer": "SMTP",
+    "incorrect_answers": [
+      "POP3",
+      "IMAP",
+      "FTP"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué significan exactamente las siglas 'HTML' en el desarrollo de páginas web?",
+    "correct_answer": "HyperText Markup Language",
+    "incorrect_answers": [
+      "HighText Machine Language",
+      "HyperLoop Machine Language",
+      "HyperText Multiple Language"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "easy",
+    "question": "¿Cuál de las siguientes opciones es un navegador web (browser) muy popular en la actualidad?",
+    "correct_answer": "Google Chrome",
+    "incorrect_answers": [
+      "Adobe Photoshop",
+      "Microsoft Word",
+      "Avast Antivirus"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Para qué propósito principal se utiliza el lenguaje CSS en la construcción de sitios web?",
+    "correct_answer": "Dar diseño y estilo visual a la página",
+    "incorrect_answers": [
+      "Definir la estructura del documento",
+      "Programar la lógica del lado del servidor",
+      "Gestionar bases de datos relacionales"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿Qué gran empresa tecnológica fue la responsable del diseño y desarrollo del lenguaje C#?",
+    "correct_answer": "Microsoft",
+    "incorrect_answers": [
+      "Google",
+      "Apple",
+      "IBM"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "hard",
+    "question": "¿Qué significan las siglas 'SQL' aplicadas al manejo de bases de datos relacionales?",
+    "correct_answer": "Structured Query Language",
+    "incorrect_answers": [
+      "Simple Query Language",
+      "System Query Language",
+      "Standard Question Language"
+    ]
+  },
+  {
+    "category": "Computación",
+    "difficulty": "medium",
+    "question": "¿Qué formato ligero de intercambio de datos, basado en JavaScript, es una alternativa común a XML en APIs modernas?",
+    "correct_answer": "JSON",
+    "incorrect_answers": [
+      "YAML",
+      "CSV",
+      "BSON"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿En qué deporte de raqueta los jugadores golpean una pequeña pelota amarilla sobre una red?",
+    "correct_answer": "Tenis",
+    "incorrect_answers": [
+      "Bádminton",
+      "Ping Pong",
+      "Squash"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Cuántos jugadores activos por equipo hay en el campo durante un partido oficial de fútbol once?",
+    "correct_answer": "11",
+    "incorrect_answers": [
+      "10",
+      "12",
+      "9"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Qué país oceánico es mundialmente famoso por su selección de rugby, los 'All Blacks'?",
+    "correct_answer": "Nueva Zelanda",
+    "incorrect_answers": [
+      "Australia",
+      "Sudáfrica",
+      "Inglaterra"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Qué atleta ostenta el récord histórico absoluto de más medallas olímpicas de oro ganadas?",
+    "correct_answer": "Michael Phelps",
+    "incorrect_answers": [
+      "Usain Bolt",
+      "Carl Lewis",
+      "Mark Spitz"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿En qué deporte de equipo se batea la pelota con la intención de conseguir un 'home run' o cuadrangular?",
+    "correct_answer": "Béisbol",
+    "incorrect_answers": [
+      "Críquet",
+      "Softbol",
+      "Golf"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Cuál es el color principal tradicional de la camiseta titular de la selección de fútbol de Brasil?",
+    "correct_answer": "Amarillo",
+    "incorrect_answers": [
+      "Verde",
+      "Azul",
+      "Blanco"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿En qué año se celebraron los primeros Juegos Olímpicos de la era moderna en Atenas?",
+    "correct_answer": "1896",
+    "incorrect_answers": [
+      "1900",
+      "1904",
+      "1892"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Qué país fue el campeón en la primera edición de la Copa Mundial de la FIFA en 1930?",
+    "correct_answer": "Uruguay",
+    "incorrect_answers": [
+      "Argentina",
+      "Italia",
+      "Brasil"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "medium",
+    "question": "¿Cuántos minutos de tiempo de juego efectivo dura un partido regular de baloncesto en la NBA?",
+    "correct_answer": "48",
+    "incorrect_answers": [
+      "40",
+      "60",
+      "45"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Qué tenista masculino ostenta el récord de más títulos individuales de Grand Slam en la historia (hasta el año 2024)?",
+    "correct_answer": "Novak Djokovic",
+    "incorrect_answers": [
+      "Rafael Nadal",
+      "Roger Federer",
+      "Pete Sampras"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Qué deporte practica profesionalmente la superestrella estadounidense LeBron James?",
+    "correct_answer": "Baloncesto",
+    "incorrect_answers": [
+      "Fútbol Americano",
+      "Béisbol",
+      "Boxeo"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "medium",
+    "question": "¿En qué principado europeo se encuentra el circuito urbano más famoso de la Fórmula 1?",
+    "correct_answer": "Mónaco",
+    "incorrect_answers": [
+      "Andorra",
+      "Liechtenstein",
+      "San Marino"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "medium",
+    "question": "¿Cuántos puntos básicos se otorgan por conseguir un 'touchdown' en el fútbol americano (sin contar el punto extra)?",
+    "correct_answer": "6",
+    "incorrect_answers": [
+      "7",
+      "3",
+      "5"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Qué selección nacional afiliada a la CONMEBOL nunca ha logrado clasificar a un Mundial de fútbol masculino mayor?",
+    "correct_answer": "Venezuela",
+    "incorrect_answers": [
+      "Bolivia",
+      "Ecuador",
+      "Perú"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Cómo se le llama popularmente a la superficie cuadrada y acordonada donde se llevan a cabo los combates de boxeo?",
+    "correct_answer": "Ring",
+    "incorrect_answers": [
+      "Cancha",
+      "Tatami",
+      "Pista"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Qué atleta mantiene vigente el récord mundial en la prueba de atletismo de los 100 metros lisos?",
+    "correct_answer": "Usain Bolt",
+    "incorrect_answers": [
+      "Tyson Gay",
+      "Yohan Blake",
+      "Justin Gatlin"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Cuántas piezas en total (contando las de ambos jugadores) hay sobre el tablero al iniciar una partida de ajedrez?",
+    "correct_answer": "32",
+    "incorrect_answers": [
+      "16",
+      "64",
+      "24"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "hard",
+    "question": "¿Qué selección nacional europea ha ganado en más ocasiones el histórico torneo de rugby de las Seis Naciones (incluyendo torneos anteriores)?",
+    "correct_answer": "Inglaterra",
+    "incorrect_answers": [
+      "Francia",
+      "Gales",
+      "Irlanda"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "medium",
+    "question": "¿En qué país se inventó originalmente el deporte del voleibol a finales del siglo XIX?",
+    "correct_answer": "Estados Unidos",
+    "incorrect_answers": [
+      "Brasil",
+      "Rusia",
+      "Italia"
+    ]
+  },
+  {
+    "category": "Deportes",
+    "difficulty": "easy",
+    "question": "¿Qué objeto de caucho vulcanizado golpean los jugadores en lugar de una pelota en el hockey sobre hielo?",
+    "correct_answer": "Disco (o puck)",
+    "incorrect_answers": [
+      "Bochín",
+      "Esfera",
+      "Volante"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "easy",
+    "question": "¿Quién fue el director de la exitosa película de 1997 'Titanic'?",
+    "correct_answer": "James Cameron",
+    "incorrect_answers": [
+      "Steven Spielberg",
+      "Martin Scorsese",
+      "Christopher Nolan"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿Qué película de animación tuvo el honor de ganar el primer Premio Óscar a Mejor Película Animada en 2002?",
+    "correct_answer": "Shrek",
+    "incorrect_answers": [
+      "Monsters, Inc.",
+      "Jimmy Neutron: El niño genio",
+      "Toy Story 2"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿En qué año se estrenó en los cines la legendaria película de mafiosos 'El Padrino'?",
+    "correct_answer": "1972",
+    "incorrect_answers": [
+      "1969",
+      "1975",
+      "1980"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "medium",
+    "question": "¿Qué actor canadiense interpretó el icónico papel de Neo en la franquicia 'The Matrix'?",
+    "correct_answer": "Keanu Reeves",
+    "incorrect_answers": [
+      "Brad Pitt",
+      "Tom Cruise",
+      "Will Smith"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "easy",
+    "question": "¿De qué color es la hoja del sable de luz que empuña el villano Darth Vader en 'Star Wars'?",
+    "correct_answer": "Rojo",
+    "incorrect_answers": [
+      "Azul",
+      "Verde",
+      "Morado"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "medium",
+    "question": "¿En qué ciudad de los Estados Unidos está ambientada principalmente la película musical 'La La Land'?",
+    "correct_answer": "Los Ángeles",
+    "incorrect_answers": [
+      "Nueva York",
+      "Chicago",
+      "Las Vegas"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "easy",
+    "question": "¿Cómo se llama el joven león que protagoniza el clásico animado de Disney 'El Rey León'?",
+    "correct_answer": "Simba",
+    "incorrect_answers": [
+      "Mufasa",
+      "Scar",
+      "Timón"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "medium",
+    "question": "¿Qué aclamado actor protagoniza la película dramática de 1994 'Forrest Gump'?",
+    "correct_answer": "Tom Hanks",
+    "incorrect_answers": [
+      "Robin Williams",
+      "Harrison Ford",
+      "Nicolas Cage"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "easy",
+    "question": "¿Qué tipo de criatura mitológica es Shrek en la franquicia de DreamWorks?",
+    "correct_answer": "Ogro",
+    "incorrect_answers": [
+      "Trol",
+      "Duende",
+      "Orco"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿Quién dirigió la aclamada película independiente de 1994 'Pulp Fiction' (Tiempos violentos)?",
+    "correct_answer": "Quentin Tarantino",
+    "incorrect_answers": [
+      "Stanley Kubrick",
+      "David Fincher",
+      "Ridley Scott"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿Por su actuación en qué película el actor Leonardo DiCaprio finalmente ganó su primer Premio Óscar?",
+    "correct_answer": "El Renacido (The Revenant)",
+    "incorrect_answers": [
+      "El lobo de Wall Street",
+      "El Aviador",
+      "Inception (El Origen)"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿Cuál es la película que ostenta el título de ser la más taquillera de la historia del cine, sin ajustar por inflación?",
+    "correct_answer": "Avatar",
+    "incorrect_answers": [
+      "Avengers: Endgame",
+      "Titanic",
+      "Star Wars: El Despertar de la Fuerza"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "easy",
+    "question": "¿En qué entrega cinematográfica hace su debut el joven mago Harry Potter?",
+    "correct_answer": "Harry Potter y la piedra filosofal",
+    "incorrect_answers": [
+      "Harry Potter y la cámara secreta",
+      "Harry Potter y el prisionero de Azkaban",
+      "Harry Potter y el cáliz de fuego"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "medium",
+    "question": "¿Quién da vida al excéntrico Capitán Jack Sparrow en la saga 'Piratas del Caribe'?",
+    "correct_answer": "Johnny Depp",
+    "incorrect_answers": [
+      "Orlando Bloom",
+      "Javier Bardem",
+      "Geoffrey Rush"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿De qué película de suspense psicológico de 1999 proviene la icónica frase 'En ocasiones veo muertos'?",
+    "correct_answer": "El sexto sentido",
+    "incorrect_answers": [
+      "Los otros",
+      "El resplandor",
+      "Poltergeist"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "easy",
+    "question": "¿Cómo se llama el muñeco vaquero que ejerce de líder de los juguetes en 'Toy Story'?",
+    "correct_answer": "Woody",
+    "incorrect_answers": [
+      "Buzz",
+      "Rex",
+      "Slinky"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿Qué prolífico compositor se encargó de la mítica banda sonora de la trilogía original de 'Star Wars'?",
+    "correct_answer": "John Williams",
+    "incorrect_answers": [
+      "Hans Zimmer",
+      "Ennio Morricone",
+      "Danny Elfman"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "medium",
+    "question": "¿Qué superproducción de 1993 dirigida por Steven Spielberg revivió a los dinosaurios en la gran pantalla?",
+    "correct_answer": "Jurassic Park",
+    "incorrect_answers": [
+      "E.T., el extraterrestre",
+      "Indiana Jones",
+      "Tiburón"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "medium",
+    "question": "¿A qué exitoso universo cinematográfico de superhéroes pertenece el personaje de Iron Man?",
+    "correct_answer": "Marvel Cinematic Universe (MCU)",
+    "incorrect_answers": [
+      "DC Extended Universe (DCEU)",
+      "Sony Spider-Man Universe",
+      "X-Men Universe"
+    ]
+  },
+  {
+    "category": "Películas",
+    "difficulty": "hard",
+    "question": "¿Qué película se llevó finalmente el Óscar a Mejor Película en 2017 tras el infame error al leer las tarjetas?",
+    "correct_answer": "Moonlight",
+    "incorrect_answers": [
+      "La La Land",
+      "La forma del agua",
+      "Parásitos"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "easy",
+    "question": "¿Quién es reconocido históricamente como el primer presidente de los Estados Unidos de América?",
+    "correct_answer": "George Washington",
+    "incorrect_answers": [
+      "Abraham Lincoln",
+      "Thomas Jefferson",
+      "John Adams"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿En qué año se produjo la caída definitiva del Imperio Romano de Occidente?",
+    "correct_answer": "476 d.C.",
+    "incorrect_answers": [
+      "1453 d.C.",
+      "395 d.C.",
+      "410 d.C."
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿Quién fue el último zar (emperador) en gobernar Rusia antes de la revolución?",
+    "correct_answer": "Nicolás II",
+    "incorrect_answers": [
+      "Alejandro III",
+      "Pedro el Grande",
+      "Iván el Terrible"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿En qué año ocurrió la histórica Toma de la Bastilla que dio inicio a la Revolución Francesa?",
+    "correct_answer": "1789",
+    "incorrect_answers": [
+      "1776",
+      "1792",
+      "1804"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿Qué famoso faraón egipcio es célebre por el hallazgo de su tumba casi intacta en el Valle de los Reyes?",
+    "correct_answer": "Tutankamón",
+    "incorrect_answers": [
+      "Ramsés II",
+      "Keops",
+      "Akenatón"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "medium",
+    "question": "¿En qué siglo alcanzó su punto máximo en Europa la devastadora pandemia conocida como la Peste Negra?",
+    "correct_answer": "Siglo XIV",
+    "incorrect_answers": [
+      "Siglo XII",
+      "Siglo XVI",
+      "Siglo XIII"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿Qué gran imperio precolombino fue el responsable de la construcción de la ciudadela de Machu Picchu?",
+    "correct_answer": "Imperio Inca",
+    "incorrect_answers": [
+      "Imperio Azteca",
+      "Civilización Maya",
+      "Cultura Nazca"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "medium",
+    "question": "¿Qué navegante realizó el histórico viaje en 1492 que conectó de forma permanente Europa y América?",
+    "correct_answer": "Cristóbal Colón",
+    "incorrect_answers": [
+      "Fernando de Magallanes",
+      "Vasco da Gama",
+      "Américo Vespucio"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿Qué tratado internacional de paz puso fin de manera oficial a la Primera Guerra Mundial?",
+    "correct_answer": "Tratado de Versalles",
+    "incorrect_answers": [
+      "Tratado de Tordesillas",
+      "Paz de Westfalia",
+      "Tratado de Utrecht"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "medium",
+    "question": "¿Quién fue la última gran reina del Antiguo Egipto, conocida por su alianza con Julio César y Marco Antonio?",
+    "correct_answer": "Cleopatra",
+    "incorrect_answers": [
+      "Nefertiti",
+      "Hatshepsut",
+      "Berenice IV"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿En qué año el ser humano logró pisar la superficie de la Luna por primera vez durante la misión Apolo 11?",
+    "correct_answer": "1969",
+    "incorrect_answers": [
+      "1961",
+      "1972",
+      "1965"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿Qué antigua ciudad romana fue sepultada por la erupción volcánica del Monte Vesubio en el año 79 d.C.?",
+    "correct_answer": "Pompeya",
+    "incorrect_answers": [
+      "Cartago",
+      "Bizancio",
+      "Esparta"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿Qué militar y político lideró las exitosas campañas de liberación de Argentina, Chile y Perú?",
+    "correct_answer": "José de San Martín",
+    "incorrect_answers": [
+      "Simón Bolívar",
+      "Bernardo O'Higgins",
+      "Antonio José de Sucre"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "easy",
+    "question": "¿En los territorios de qué actual país americano se desarrolló principalmente la civilización azteca?",
+    "correct_answer": "México",
+    "incorrect_answers": [
+      "Perú",
+      "Colombia",
+      "Brasil"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "easy",
+    "question": "¿A qué influyente líder de los derechos civiles se le atribuye el histórico discurso 'I have a dream' (Tengo un sueño)?",
+    "correct_answer": "Martin Luther King Jr.",
+    "incorrect_answers": [
+      "Malcolm X",
+      "Nelson Mandela",
+      "John F. Kennedy"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "easy",
+    "question": "¿Cuál era el título que ostentaban los reyes y gobernantes soberanos del Antiguo Egipto?",
+    "correct_answer": "Faraón",
+    "incorrect_answers": [
+      "César",
+      "Sultán",
+      "Zar"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "easy",
+    "question": "¿Qué polímata italiano del Renacimiento pintó el famoso retrato de la Mona Lisa?",
+    "correct_answer": "Leonardo da Vinci",
+    "incorrect_answers": [
+      "Miguel Ángel",
+      "Rafael Sanzio",
+      "Sandro Botticelli"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿En el transcurso de qué gran conflicto bélico se llevó a cabo la Batalla de Normandía, conocida como el 'Día D'?",
+    "correct_answer": "Segunda Guerra Mundial",
+    "incorrect_answers": [
+      "Primera Guerra Mundial",
+      "Guerra de Vietnam",
+      "Guerra Fría"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "medium",
+    "question": "¿Qué famoso estratega y emperador francés fue finalmente exiliado y falleció en la remota isla de Santa Elena?",
+    "correct_answer": "Napoleón Bonaparte",
+    "incorrect_answers": [
+      "Luis XIV",
+      "Carlomagno",
+      "Robespierre"
+    ]
+  },
+  {
+    "category": "Historia",
+    "difficulty": "hard",
+    "question": "¿En qué año se fundó la ciudad de Roma, según la tradición y la mitología romana de Rómulo y Remo?",
+    "correct_answer": "753 a.C.",
+    "incorrect_answers": [
+      "509 a.C.",
+      "476 d.C.",
+      "27 a.C."
+    ]
+  }
+]
