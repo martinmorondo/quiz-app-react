@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FaTrophy, FaMedal, FaStar, FaHistory, FaRedo, FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { FaTrophy, FaMedal, FaStar, FaHistory, FaRedo, FaCheckCircle, FaTimesCircle, FaShareAlt } from 'react-icons/fa';
+import StatsBoard from './StatsBoard';
 
 export default function Results({ score, points, totalQuestions, userAnswers, onRestart, player }) { 
   const [highScore, setHighScore] = useState(0);
   const [isNewRecord, setIsNewRecord] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const savedScore = parseInt(localStorage.getItem('quizHighScore')) || 0;
@@ -18,7 +20,28 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
     }
   }, [points]);
 
-  // Animaciones en cascada
+  // Lógica nativa para compartir
+  const handleShare = async () => {
+    const shareText = `¡Logré ${points} puntos y el rango de "${score} aciertos" en el Quiz Supervivencia! 🏆 ¿Crees que puedes superarme?`;
+    
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: '¡Mira mi récord!',
+          text: shareText,
+          url: window.location.href // Comparte el link actual de tu app
+        });
+      } catch (error) {
+        console.log('El usuario canceló o hubo un error al compartir.', error);
+      }
+    } else {
+      // Plan B: Si está en PC y no soporta el menú de compartir nativo, lo copiamos.
+      navigator.clipboard.writeText(shareText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     show: { opacity: 1, transition: { staggerChildren: 0.15 } }
@@ -36,8 +59,6 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
       initial="hidden"
       animate="show"
     >
-      
-      {/* Cabecera con Avatar y Mensaje */}
       <motion.div variants={itemVariants} className="results-header">
         <div className="avatar-wrapper">
           <img src={player.avatar} alt="Avatar" className="player-avatar" />
@@ -49,7 +70,6 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
         </h2>
       </motion.div>
       
-      {/* Puntuación Principal */}
       <motion.div variants={itemVariants} className="score-showcase">
         <h1 className="huge-points">{points} <span className="pts-label">pts</span></h1>
         <div className="correct-count">
@@ -57,7 +77,6 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
         </div>
       </motion.div>
       
-      {/* Récord Histórico */}
       <motion.div variants={itemVariants} className="record-box">
         {isNewRecord ? (
           <div className="new-record badge">
@@ -70,7 +89,10 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
         )}
       </motion.div>
 
-      {/* Historial Detallado */}
+      <motion.div variants={itemVariants} className="analytics-section" style={{ width: '100%', marginBottom: '1.5rem' }}>
+        <StatsBoard userAnswers={userAnswers} score={score} />
+      </motion.div>
+
       <motion.div variants={itemVariants} className="history-section">
         <h3 className="history-title"><FaHistory /> Resumen de la Partida</h3>
         
@@ -78,7 +100,6 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
           {userAnswers.map((ans, index) => (
             <div 
               key={index} 
-              // NUEVA LÓGICA DE CLASES: Agregamos 'skipped' si usó el comodín
               className={`history-card ${ans.isSkipped ? 'skipped' : ans.isCorrect ? 'correct' : 'incorrect'}`}
             >
               <div className="hc-question">
@@ -86,7 +107,6 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
               </div>
               
               <div className="hc-answers">
-                {/* SI FUE SALTADA */}
                 {ans.isSkipped ? (
                   <>
                     <div className="hc-user-answer" style={{ color: '#f39c12' }}>
@@ -97,13 +117,11 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
                     </div>
                   </>
                 ) : 
-                /* SI ES CORRECTA */
                 ans.isCorrect ? (
                   <div className="hc-user-answer text-correct">
                     <FaCheckCircle /> {ans.selectedText} <span className="hc-points">(+{ans.pointsEarned})</span>
                   </div>
                 ) : 
-                /* SI ES INCORRECTA */
                 (
                   <>
                     <div className="hc-user-answer text-incorrect">
@@ -120,16 +138,26 @@ export default function Results({ score, points, totalQuestions, userAnswers, on
         </div>
       </motion.div>
 
-      {/* Botón de Reinicio */}
-      <motion.button 
-        variants={itemVariants}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="btn restart-btn" 
-        onClick={onRestart} 
-      >
-        <FaRedo /> Jugar de Nuevo
-      </motion.button>
+      {/* Contenedor para los botones de acción final */}
+      <motion.div variants={itemVariants} className="results-actions">
+        <motion.button 
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="btn share-btn" 
+          onClick={handleShare} 
+        >
+          <FaShareAlt /> {copied ? "¡Copiado!" : "Compartir"}
+        </motion.button>
+
+        <motion.button 
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="btn restart-btn" 
+          onClick={onRestart} 
+        >
+          <FaRedo /> Jugar de Nuevo
+        </motion.button>
+      </motion.div>
 
     </motion.div>
   );

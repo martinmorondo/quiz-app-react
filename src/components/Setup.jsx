@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaUser, FaLayerGroup, FaStar, FaPlay, FaSpinner, FaInfoCircle, FaTimes, FaHeart, FaFire, FaLightbulb, FaClock, FaStepForward } from 'react-icons/fa';
+import { FaUser, FaLayerGroup, FaStar, FaPlay, FaSpinner, FaInfoCircle, FaTimes, FaHeart, FaFire, FaLightbulb, FaClock, FaStepForward, FaTrophy, FaDice } from 'react-icons/fa';
 
 export default function Setup({ onStart }) {
   const [category, setCategory] = useState('any');
@@ -8,11 +8,47 @@ export default function Setup({ onStart }) {
   const [playerName, setPlayerName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
-  
-  // Estado para controlar si se ven las reglas o no
   const [showRules, setShowRules] = useState(false);
+  
+  const [highScore, setHighScore] = useState(0);
+  // Estado para el saludo dinámico
+  const [greeting, setGreeting] = useState('');
+
+  // EFECTO DE INICIO: Lee récord, nombre guardado y calcula la hora
+  useEffect(() => {
+    // 1. Cargar Récord
+    const savedScore = parseInt(localStorage.getItem('quizHighScore')) || 0;
+    setHighScore(savedScore);
+
+    // 2. Cargar nombre guardado
+    const savedName = localStorage.getItem('quizPlayerName');
+    if (savedName) setPlayerName(savedName);
+
+    // 3. Saludo según la hora
+    const hour = new Date().getHours();
+    if (hour < 12) setGreeting('¡Buenos días! ☀️');
+    else if (hour < 20) setGreeting('¡Buenas tardes! ☕');
+    else setGreeting('¡Buenas noches! 🌙');
+  }, []);
 
   const avatarUrl = `https://api.dicebear.com/8.x/bottts/svg?seed=${playerName || 'Guest'}`;
+
+  // Función para guardar el nombre en tiempo real
+  const handleNameChange = (e) => {
+    const newName = e.target.value;
+    setPlayerName(newName);
+    localStorage.setItem('quizPlayerName', newName);
+  };
+
+  // Generador de apodos aleatorios
+  const generateRandomName = () => {
+    const adjetivos = ['Ninja', 'Titan', 'Mago', 'Genio', 'Lobo', 'Jefe', 'Maestro'];
+    const sustantivos = ['Veloz', 'Pro', 'Cosmico', 'Elite', 'Epico', 'Viral'];
+    const randomName = `${adjetivos[Math.floor(Math.random() * adjetivos.length)]}${sustantivos[Math.floor(Math.random() * sustantivos.length)]}${Math.floor(Math.random() * 99)}`;
+    
+    setPlayerName(randomName);
+    localStorage.setItem('quizPlayerName', randomName);
+  };
 
   const handleStart = async () => {
     setIsLoading(true);
@@ -67,7 +103,6 @@ export default function Setup({ onStart }) {
       const finalQuestions = formattedQuestions.slice(0, 30);
       const finalName = playerName.trim() !== '' ? playerName : 'Jugador Anónimo';
       
-      // Pequeño delay artificial para que se vea la animación de carga
       setTimeout(() => {
         onStart(finalQuestions, finalName, avatarUrl);
       }, 600);
@@ -94,14 +129,12 @@ export default function Setup({ onStart }) {
       variants={containerVariants}
       initial="hidden"
       animate="show"
-      style={{ position: 'relative', overflow: 'hidden' }} // Necesario para contener el modal
+      style={{ position: 'relative', overflow: 'hidden' }}
     >
-      {/* Botón de Información en la esquina superior derecha */}
       <button className="info-btn" onClick={() => setShowRules(true)} title="Cómo jugar">
         <FaInfoCircle />
       </button>
 
-      {/* --- MODAL DE REGLAS (Aparece por encima) --- */}
       <AnimatePresence>
         {showRules && (
           <motion.div 
@@ -138,8 +171,10 @@ export default function Setup({ onStart }) {
         )}
       </AnimatePresence>
 
-      {/* --- CONTENIDO PRINCIPAL (Se queda por debajo) --- */}
       <motion.div variants={itemVariants} className="profile-section">
+        {/* Saludo Dinámico */}
+        <h3 className="dynamic-greeting">{greeting}</h3>
+
         <div className="avatar-wrapper">
           <motion.img 
             key={avatarUrl} 
@@ -152,17 +187,37 @@ export default function Setup({ onStart }) {
           />
         </div>
         
-        <div className="input-group modern-input">
+        <div className="input-group modern-input has-action">
           <FaUser className="input-icon" />
           <input 
             type="text" 
             placeholder="Ingresa tu apodo..." 
             value={playerName}
-            onChange={(e) => setPlayerName(e.target.value)}
+            onChange={handleNameChange}
             disabled={isLoading}
             maxLength={15}
           />
+          {/* Botón de Dado Aleatorio */}
+          <button 
+            className="dice-btn" 
+            onClick={generateRandomName} 
+            title="Generar apodo al azar"
+            disabled={isLoading}
+          >
+            <FaDice />
+          </button>
         </div>
+
+        {highScore > 0 && (
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="hall-of-fame-badge"
+          >
+            <FaTrophy className="text-yellow" />
+            <span>Récord Personal: <strong>{highScore} pts</strong></span>
+          </motion.div>
+        )}
       </motion.div>
 
       <motion.div variants={itemVariants} className="settings-section">

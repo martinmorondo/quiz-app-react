@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-// NUEVO: Importamos FaStepForward para el botón de Saltar
 import { FaHeart, FaRegHeart, FaFire, FaLightbulb, FaClock, FaCheckCircle, FaTimesCircle, FaStar, FaStepForward } from 'react-icons/fa';
 import useSound from 'use-sound';
 
-export default function Quiz({ quizData, onFinish }) {
+export default function Quiz({ quizData, onFinish, isMuted }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [isChecking, setIsChecking] = useState(false);
@@ -24,10 +23,10 @@ export default function Quiz({ quizData, onFinish }) {
 
   const currentQuestion = quizData[currentIndex];
 
-  const [playPop] = useSound('/sounds/pop.mp3', { volume: 0.5 });
-  const [playCorrect] = useSound('/sounds/correct.mp3', { volume: 0.6 });
-  const [playWrong] = useSound('/sounds/wrong.mp3', { volume: 0.4 });
-  const [playTick, { stop: stopTick }] = useSound('/sounds/tick.mp3', { volume: 0.8 });
+  const [playPop] = useSound('/sounds/pop.mp3', { volume: 0.5, soundEnabled: !isMuted });
+  const [playCorrect] = useSound('/sounds/correct.mp3', { volume: 0.6, soundEnabled: !isMuted });
+  const [playWrong] = useSound('/sounds/wrong.mp3', { volume: 0.4, soundEnabled: !isMuted });
+  const [playTick, { stop: stopTick }] = useSound('/sounds/tick.mp3', { volume: 0.8, soundEnabled: !isMuted });
 
   useEffect(() => {
     if (isChecking) return;
@@ -65,16 +64,17 @@ export default function Quiz({ quizData, onFinish }) {
     setTimeLeft(prev => prev + 10);
   };
 
-  // NUEVA LÓGICA: Saltar Pregunta
+  // Saltar Pregunta
   const handleSkip = () => {
     if (isSkipUsed || isChecking) return;
     playPop();
     setIsSkipUsed(true);
-    setStreak(0); // Saltar rompe tu racha de multiplicador
+    setStreak(0); // Saltar rompe la racha de multiplicador
 
     // Guardamos en el historial que esta fue omitida
     const answerRecord = {
       question: currentQuestion.question,
+      category: currentQuestion.category,
       selectedText: "Pregunta omitida ⏭️",
       correctText: currentQuestion[currentQuestion.correct],
       isCorrect: false,
@@ -122,6 +122,7 @@ export default function Quiz({ quizData, onFinish }) {
 
     const answerRecord = {
       question: currentQuestion.question,
+      category: currentQuestion.category,
       selectedText: answer ? currentQuestion[answer] : "Se acabó el tiempo",
       correctText: currentQuestion[currentQuestion.correct],
       isCorrect,
@@ -179,7 +180,7 @@ export default function Quiz({ quizData, onFinish }) {
       </div>
 
       <div className="action-bar">
-        {/* NUEVO: Contenedor con los 3 comodines */}
+        {/* Contenedor con los 3 comodines */}
         <div className="lifelines">
           <button className={`lifeline-btn ${isFiftyFiftyUsed ? 'used' : ''}`} onClick={handleFiftyFifty} disabled={isFiftyFiftyUsed || isChecking}>
             <FaLightbulb /> 50/50
